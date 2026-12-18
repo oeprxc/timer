@@ -22,5 +22,8 @@ body {
   line-height: var(--line-height);
   color: var(--text-primary);
   font-family: var(--font-family);
-  background-color: var(--bg-primary);
+}
+
+.appMain {
+ background-color: var(--bg-primary);
 }
