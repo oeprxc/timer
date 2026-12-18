@@ -1,0 +1,26 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: none;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+:root {
+  --text-primary: white;
+  --bg-primary: black;
+  --font-size: 1.8rem;
+  --line-height: 1.5;
+  --font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+body {
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  background-color: var(--bg-primary);
+}
