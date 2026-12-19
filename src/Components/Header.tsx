@@ -13,7 +13,10 @@ const Header = ({ isRunning, onToggle, children }: HeaderProps) => {
       <header>
         <div className="header">
           <h1>{children}</h1>
-          <button onClick={onToggle}>
+          <button
+            onClick={onToggle}
+            className={isRunning ? "btnStop" : "btnStart"}
+          >
             {isRunning ? "Stop Timers" : "Start Timers"}
           </button>
         </div>

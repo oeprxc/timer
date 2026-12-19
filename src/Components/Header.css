@@ -4,3 +4,13 @@
     padding: 2rem 0;
     background-color: var(--bg-primary);
 }
+
+.btnStart {
+    background-color: #16a34a;
+    color: #fff;
+}
+
+.btnStop {
+    background-color: #dc2626;
+    color: #fff;
+}
