@@ -1,0 +1,28 @@
+.formContainer {
+  max-width: 25rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.formGroup label {
+  font-weight: bold;
+}
+
+.formGroup input {
+  width: 100%;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+.formBtn {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
