@@ -12,8 +12,10 @@ export type Timer = {
 const App = () => {
   const [timers, setTimers] = useState<Timer[]>([]);
 
+  const [isRunning, setIsRuning] = useState(false)
+
   const onToggle = () => {
-    console.log("Clicked");
+   setIsRuning((prev) => !prev)
   };
 
   const handleAddTimer = (name: string, duration: number) => {
@@ -27,7 +29,7 @@ const App = () => {
 
   return (
     <>
-      <Header isRunning={true} onToggle={onToggle}>
+      <Header isRunning={isRunning} onToggle={onToggle}>
         ReactTimer
       </Header>
 
