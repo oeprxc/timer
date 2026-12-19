@@ -1,6 +1,7 @@
 import Header from "./Components/Header.tsx";
 import AddTimer from "./Components/AddTimer.tsx";
 import { useState } from "react";
+import Timers from "./Components/Timers.tsx";
 
  export type Timer = {
   id: string;
@@ -33,6 +34,8 @@ const App = () => {
       <div className="container">
       <div className="appMain">
        <AddTimer onAdd={handleAddTimer}/>
+
+       <Timers timers={timers}/>
       </div>
       </div>
     </>

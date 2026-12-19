@@ -1,0 +1,15 @@
+.timersContainer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.timersCard {
+  background: #1f3a4d;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  text-align: center;
+}
