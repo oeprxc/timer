@@ -1,16 +1,26 @@
 .header {
-    display: flex;
-    justify-content: space-around;
-    padding: 2rem 0;
-    background-color: var(--bg-primary);
+  display: flex;
+  justify-content: space-around;
+  padding: 2rem 0;
+  background-color: var(--bg-primary);
 }
 
 .btnStart {
-    background-color: #16a34a;
-    color: #fff;
+  background-color: #16a34a;
+  color: #fff;
 }
 
 .btnStop {
-    background-color: #dc2626;
-    color: #fff;
+  background-color: #dc2626;
+  color: #fff;
+}
+
+.header button {
+  font-weight: 600;
+  font-size: 1.6rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 0.4rem;
+  padding: 1rem;
+  transition: background-color 0.3s ease;
 }
