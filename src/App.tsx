@@ -3,7 +3,7 @@ import AddTimer from "./Components/AddTimer.tsx";
 import { useState } from "react";
 import Timers from "./Components/Timers.tsx";
 
- export type Timer = {
+export type Timer = {
   id: string;
   name: string;
   duration: number;
@@ -17,13 +17,13 @@ const App = () => {
   };
 
   const handleAddTimer = (name: string, duration: number) => {
-   const newTimer: Timer = {
-    id: crypto.randomUUID(),
-    name: name,
-    duration: duration
-   }
-   setTimers((prevTimers) => [...prevTimers, newTimer])
-  }
+    const newTimer: Timer = {
+      id: crypto.randomUUID(),
+      name: name,
+      duration: duration,
+    };
+    setTimers((prevTimers) => [...prevTimers, newTimer]);
+  };
 
   return (
     <>
@@ -32,11 +32,11 @@ const App = () => {
       </Header>
 
       <div className="container">
-      <div className="appMain">
-       <AddTimer onAdd={handleAddTimer}/>
+        <div className="appMain">
+          <AddTimer onAdd={handleAddTimer} />
 
-       <Timers timers={timers}/>
-      </div>
+          <Timers timers={timers} />
+        </div>
       </div>
     </>
   );

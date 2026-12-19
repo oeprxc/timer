@@ -1,5 +1,5 @@
 import { type SubmitEvent, useState } from "react";
-import "./AddTimer.css"
+import "./AddTimer.css";
 
 type AddTimerProps = {
   onAdd: (name: string, duration: number) => void;
@@ -64,7 +64,7 @@ const AddTimer = ({ onAdd }: AddTimerProps) => {
             />
           </div>
 
-          <p>{errorMessage}</p>
+          <p style={{ color: "red" }}>{errorMessage}</p>
 
           <div className="formBtn">
             <button type="submit">Add Timer</button>

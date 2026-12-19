@@ -26,3 +26,23 @@
   justify-content: center;
   margin-top: 1rem;
 }
+
+.formBtn button {
+  width: 100%;
+  padding: 0.6rem 0;
+  font-weight: 600;
+  font-size: 1.6rem;
+  cursor: pointer;
+  border-radius: 0.4rem;
+  border: none;
+  background-color: #14b8a6;
+  transition: background-color 0.3s ease;
+}
+
+.formBtn button:hover {
+  background-color: #0f9488;
+}
+
+.formBtn button:active {
+  transform: scale(0.98);
+}
