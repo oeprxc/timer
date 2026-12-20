@@ -12,7 +12,7 @@ const Timers = ({ timers }: TimersProps) => {
       <div className="timersContainer">
         {timers.map((timer) => (
           <div className="timersCard" key={timer.id}>
-            <Timer name={timer.name} duration={timer.duration} />
+            <Timer name={timer.name} remaining={timer.remaining} />
           </div>
         ))}
       </div>

@@ -1,13 +1,13 @@
 type TimerProps = {
   name: string;
-  duration: number;
+   remaining: number;
 };
 
-const Timer = ({ name, duration }: TimerProps) => {
+const Timer = ({ name, remaining }: TimerProps) => {
   return (
     <>
       <h1>{name}</h1>
-      <p>{duration}</p>
+      <p>{remaining}</p>
     </>
   );
 };

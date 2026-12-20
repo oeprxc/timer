@@ -7,15 +7,16 @@ export type Timer = {
   id: string;
   name: string;
   duration: number;
+  remaining: number;
 };
 
 const App = () => {
   const [timers, setTimers] = useState<Timer[]>([]);
 
-  const [isRunning, setIsRuning] = useState(false)
+  const [isRunning, setIsRunning] = useState(false)
 
   const onToggle = () => {
-   setIsRuning((prev) => !prev)
+   setIsRunning((prev) => !prev)
   };
 
   const handleAddTimer = (name: string, duration: number) => {
@@ -23,6 +24,7 @@ const App = () => {
       id: crypto.randomUUID(),
       name: name,
       duration: duration,
+      remaining: duration
     };
     setTimers((prevTimers) => [...prevTimers, newTimer]);
   };
