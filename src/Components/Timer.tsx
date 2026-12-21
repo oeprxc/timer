@@ -6,7 +6,7 @@ type TimerProps = {
 const Timer = ({ name, remaining }: TimerProps) => {
   return (
     <>
-      <h1>{name}</h1>
+      <h3>{name}</h3>
       <p>{remaining}</p>
     </>
   );

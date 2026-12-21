@@ -1,6 +1,6 @@
 import Header from "./Components/Header.tsx";
 import AddTimer from "./Components/AddTimer.tsx";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Timers from "./Components/Timers.tsx";
 
 export type Timer = {
@@ -13,10 +13,10 @@ export type Timer = {
 const App = () => {
   const [timers, setTimers] = useState<Timer[]>([]);
 
-  const [isRunning, setIsRunning] = useState(false)
+  const [isRunning, setIsRunning] = useState(false);
 
   const onToggle = () => {
-   setIsRunning((prev) => !prev)
+    setIsRunning((prev) => !prev);
   };
 
   const handleAddTimer = (name: string, duration: number) => {
@@ -24,10 +24,25 @@ const App = () => {
       id: crypto.randomUUID(),
       name: name,
       duration: duration,
-      remaining: duration
+      remaining: duration,
     };
     setTimers((prevTimers) => [...prevTimers, newTimer]);
   };
+
+  useEffect(() => {
+    if (!isRunning) return;
+
+    const timer = setInterval(() => {
+      setTimers((prevTimers) =>
+        prevTimers.map((t) => ({
+          ...t,
+          remaining: Math.max(t.remaining - 1, 0),
+        })),
+      );
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [isRunning]);
 
   return (
     <>
