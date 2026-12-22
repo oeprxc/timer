@@ -31,10 +31,10 @@ const App = () => {
   };
 
   const handleDeleteGoal = (id: string) => {
-    const confirmDelete = window.confirm("Delete this timer?")
-    if(!confirmDelete) return
-  setTimers((prevTimers) => prevTimers.filter((timer) => timer.id !== id))
-  }
+    const confirmDelete = window.confirm("Delete this timer?");
+    if (!confirmDelete) return;
+    setTimers((prevTimers) => prevTimers.filter((timer) => timer.id !== id));
+  };
 
   useEffect(() => {
     if (!isRunning) return;
@@ -74,7 +74,7 @@ const App = () => {
 
           {warningBox}
 
-          <Timers timers={timers} onDeleteTimer={handleDeleteGoal}/>
+          <Timers timers={timers} onDeleteTimer={handleDeleteGoal} />
         </div>
       </div>
     </>
