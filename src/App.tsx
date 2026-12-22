@@ -2,6 +2,7 @@ import Header from "./Components/Header.tsx";
 import AddTimer from "./Components/AddTimer.tsx";
 import { useEffect, useState } from "react";
 import Timers from "./Components/Timers.tsx";
+import InfoBox from "./Components/InfoBox.tsx";
 
 export type Timer = {
   id: string;
@@ -44,6 +45,16 @@ const App = () => {
     return () => clearInterval(timer);
   }, [isRunning]);
 
+  let warningBox;
+
+  if (timers.length >= 4) {
+    warningBox = (
+      <InfoBox mode="warning">
+        Timers list is getting big! Try finishing a few.
+      </InfoBox>
+    );
+  }
+
   return (
     <>
       <Header isRunning={isRunning} onToggle={onToggle}>
@@ -54,6 +65,9 @@ const App = () => {
         <div className="appMain">
           <AddTimer onAdd={handleAddTimer} />
           {timers.length === 0 && <p>No Timers set yet! Add one</p>}
+
+          {warningBox}
+
           <Timers timers={timers} />
         </div>
       </div>
