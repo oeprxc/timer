@@ -1,0 +1,11 @@
+@media only screen and (max-width: 768px) {
+  .timersContainer {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr) !important;
+    max-width: 100% !important;
+  }
+
+  .formContainer {
+    margin-top: 1rem !important;
+  }
+}

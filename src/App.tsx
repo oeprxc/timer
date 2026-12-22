@@ -1,3 +1,4 @@
+import './App.css'
 import Header from "./Components/Header.tsx";
 import AddTimer from "./Components/AddTimer.tsx";
 import { useEffect, useState } from "react";
