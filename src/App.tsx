@@ -30,6 +30,10 @@ const App = () => {
     setTimers((prevTimers) => [...prevTimers, newTimer]);
   };
 
+  const handleDeleteGoal = (id: string) => {
+  setTimers((prevTimers) => prevTimers.filter((timer) => timer.id !== id))
+  }
+
   useEffect(() => {
     if (!isRunning) return;
 
@@ -68,7 +72,7 @@ const App = () => {
 
           {warningBox}
 
-          <Timers timers={timers} />
+          <Timers timers={timers} onDeleteTimer={handleDeleteGoal}/>
         </div>
       </div>
     </>
