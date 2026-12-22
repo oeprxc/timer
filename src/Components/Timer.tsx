@@ -7,7 +7,7 @@ const Timer = ({ name, remaining }: TimerProps) => {
   return (
     <>
       <h3>{name}</h3>
-      <p>{remaining}</p>
+      <p> {remaining === 0 ? "Done" : remaining}</p>
     </>
   );
 };

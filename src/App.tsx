@@ -53,7 +53,7 @@ const App = () => {
       <div className="container">
         <div className="appMain">
           <AddTimer onAdd={handleAddTimer} />
-
+          {timers.length === 0 && <p>No Timers set yet! Add one</p>}
           <Timers timers={timers} />
         </div>
       </div>
