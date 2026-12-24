@@ -1,4 +1,4 @@
-import './App.css'
+import "./App.css";
 import Header from "./Components/Header.tsx";
 import AddTimer from "./Components/AddTimer.tsx";
 import { useEffect, useState } from "react";
@@ -40,11 +40,17 @@ const App = () => {
   useEffect(() => {
     if (!isRunning) return;
 
+    let lastTick = Date.now();
+
     const timer = setInterval(() => {
+      const now = Date.now();
+      const elapsedSeconds = (now - lastTick) / 1000;
+      lastTick = now;
+
       setTimers((prevTimers) =>
         prevTimers.map((t) => ({
           ...t,
-          remaining: Math.max(t.remaining - 1, 0),
+          remaining: Math.max(t.remaining - elapsedSeconds, 0),
         })),
       );
     }, 1000);

@@ -16,7 +16,7 @@ const Timer = ({ name, remaining }: TimerProps) => {
       <h3 style={{ overflowWrap: "anywhere", wordBreak: "break-word" }}>
         {name}
       </h3>
-      <p> {remaining === 0 ? "Done" : formatTime(remaining)}</p>
+      <p> {remaining === 0 ? "Done" : formatTime(Math.ceil(remaining))}</p>
     </>
   );
 };
