@@ -8,4 +8,8 @@
   .formContainer {
     margin-top: 1rem !important;
   }
+
+  .formBtn button {
+    padding: 1rem 0rem !important;
+  }
 }
