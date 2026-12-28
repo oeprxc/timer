@@ -58,12 +58,12 @@ const App = () => {
       );
     }, 1000);
 
-    useEffect(() => {
-      localStorage.setItem("timers", JSON.stringify(timers));
-    }, [timers]);
-
     return () => clearInterval(timer);
   }, [isRunning]);
+
+   useEffect(() => {
+      localStorage.setItem("timers", JSON.stringify(timers));
+    }, [timers]);
 
   let warningBox;
 
