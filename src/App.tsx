@@ -13,7 +13,10 @@ export type Timer = {
 };
 
 const App = () => {
-  const [timers, setTimers] = useState<Timer[]>([]);
+  const [timers, setTimers] = useState<Timer[]>(() => {
+    const savedTimer = localStorage.getItem("timers");
+    return savedTimer ? (JSON.parse(savedTimer) as Timer[]) : [];
+  });
 
   const [isRunning, setIsRunning] = useState(false);
 
@@ -54,6 +57,10 @@ const App = () => {
         })),
       );
     }, 1000);
+
+    useEffect(() => {
+      localStorage.setItem("timers", JSON.stringify(timers));
+    }, [timers]);
 
     return () => clearInterval(timer);
   }, [isRunning]);
