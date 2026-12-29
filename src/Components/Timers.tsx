@@ -13,7 +13,10 @@ const Timers = ({ timers, onDeleteTimer }: TimersProps) => {
     <>
       <div className="timersContainer">
         {timers.map((timer) => (
-          <div className="timersCard" key={timer.id}>
+          <div
+            className={timer.remaining === 0 ? "green" : "timersCard"}
+            key={timer.id}
+          >
             {timer.remaining === 0 && (
               <FaTrash
                 onClick={() => onDeleteTimer(timer.id)}
